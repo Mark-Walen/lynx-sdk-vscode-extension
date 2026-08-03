@@ -1,0 +1,27 @@
+# Dependencies and generated extension output
+node_modules/
+out/
+dist/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Packaged artifacts
+*.vsix
+*.tgz
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Local-only configuration and secrets
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# VS Code extension test downloads
+.vscode-test/

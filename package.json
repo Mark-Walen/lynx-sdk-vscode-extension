@@ -1,0 +1,689 @@
+{
+  "name": "Lynx",
+  "displayName": "Lynx SDK",
+  "description": "Build, flash, sniffer, and monitor tools for Telink RISC-V BLE Mesh development",
+  "version": "0.2.4",
+  "publisher": "telink",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telink-semi/lynx_sdk"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "telink",
+    "riscv",
+    "ble-mesh",
+    "embedded",
+    "sniffer"
+  ],
+  "activationEvents": [
+    "workspaceContains:lynx.yml",
+    "workspaceContains:lynx.yaml",
+    "onCommand:lynx.selectWorkspace",
+    "onCommand:lynx.sniffer.open",
+    "onCommand:lynx.monitor.start",
+    "onView:lynx.monitor"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lynx-sidebar",
+          "title": "Lynx SDK",
+          "icon": "media/activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "lynx-sidebar": [
+        {
+          "id": "lynx.setup",
+          "name": "Setup"
+        },
+        {
+          "id": "lynx.projects",
+          "name": "Projects"
+        },
+        {
+          "id": "lynx.devices",
+          "name": "Devices"
+        },
+        {
+          "id": "lynx.monitor",
+          "name": "Monitor"
+        },
+        {
+          "id": "lynx.sniffer",
+          "name": "Sniffer",
+          "type": "webview"
+        },
+        {
+          "id": "lynx.flashPanel",
+          "name": "Flash"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "lynx.projects",
+        "contents": "No lynx.yml found in workspace.\n[Open Folder](command:lynx.selectWorkspace)"
+      },
+      {
+        "view": "lynx.devices",
+        "contents": "No connected devices found.\n[Scan Devices](command:lynx.deviceList)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lynx.project.open",
+        "title": "Open Project Details",
+        "category": "Lynx",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "lynx.build",
+        "title": "Build Project",
+        "category": "Lynx",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "lynx.configure",
+        "title": "Configure Project",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.clean",
+        "title": "Clean Build",
+        "category": "Lynx",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "lynx.menuconfig",
+        "title": "Menuconfig",
+        "category": "Lynx",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "lynx.flashWrite",
+        "title": "Flash Write",
+        "category": "Lynx",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "lynx.flashErase",
+        "title": "Flash Erase",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.flashProtect",
+        "title": "Flash Protect",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.deviceList",
+        "title": "List Devices",
+        "category": "Lynx",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lynx.deviceReset",
+        "title": "Reset Device",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.deviceActivate",
+        "title": "Activate Device",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.refreshProjects",
+        "title": "Refresh Projects",
+        "category": "Lynx",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lynx.selectProject",
+        "title": "Select Active Project",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.selectWorkspace",
+        "title": "Select Lynx Workspace",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.sniffer.open",
+        "title": "Open Sniffer",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.sniffer.start",
+        "title": "Start Capture",
+        "category": "Lynx",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "lynx.sniffer.stop",
+        "title": "Stop Capture",
+        "category": "Lynx",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "lynx.sniffer.export",
+        "title": "Export Capture",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.flash.openPanel",
+        "title": "Focus Flash View",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.flash.selectImage",
+        "title": "Select Flash Image",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.flash.image",
+        "title": "Flash This Image",
+        "category": "Lynx",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "lynx.flash.selectedImage",
+        "title": "Flash Selected Image",
+        "category": "Lynx",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "lynx.flash.refresh",
+        "title": "Refresh Flash Images",
+        "category": "Lynx",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lynx.monitor.start",
+        "title": "Start Monitor",
+        "category": "Lynx",
+        "icon": "$(vm-connect)"
+      },
+      {
+        "command": "lynx.monitor.connectPort",
+        "title": "Connect Serial Port",
+        "category": "Lynx",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "lynx.monitor.connectSelected",
+        "title": "Connect Selected Serial Port",
+        "category": "Lynx",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "lynx.monitor.selectPort",
+        "title": "Select Monitor Port",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.monitor.editSetting",
+        "title": "Edit Monitor Setting",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.monitor.refresh",
+        "title": "Refresh Serial Ports",
+        "category": "Lynx",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lynx.buildFlashMonitor",
+        "title": "Build, Flash and Monitor",
+        "category": "Lynx",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "lynx.showBuildOutput",
+        "title": "Show Build Output",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.openSetupDoc",
+        "title": "Open Setup Documentation",
+        "category": "Lynx",
+        "icon": "$(book)"
+      },
+      {
+        "command": "lynx.openSetupSetting",
+        "title": "Open Setting",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.openSettings",
+        "title": "Open Lynx Settings",
+        "category": "Lynx",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "lynx.refreshSetup",
+        "title": "Refresh Setup",
+        "category": "Lynx",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lynx.setup.openOverview",
+        "title": "Open Setup Overview",
+        "category": "Lynx",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "lynx.setup.selectToolchain",
+        "title": "Select Default Toolchain",
+        "category": "Lynx"
+      },
+      {
+        "command": "lynx.setup.selectTool",
+        "title": "Select Path",
+        "category": "Lynx",
+        "icon": "$(file-search)"
+      },
+      {
+        "command": "lynx.setup.installTool",
+          "title": "Install Dependency",
+        "category": "Lynx",
+        "icon": "$(cloud-download)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "lynx.build",
+          "when": "view == lynx.projects",
+          "group": "navigation"
+        },
+        {
+          "command": "lynx.refreshProjects",
+          "when": "view == lynx.projects",
+          "group": "navigation"
+        },
+        {
+          "command": "lynx.deviceList",
+          "when": "view == lynx.devices",
+          "group": "navigation"
+        },
+        {
+          "command": "lynx.monitor.start",
+          "when": "view == lynx.monitor",
+          "group": "navigation@1"
+        },
+        {
+          "command": "lynx.monitor.refresh",
+          "when": "view == lynx.monitor",
+          "group": "navigation@2"
+        },
+        {
+          "command": "lynx.flash.selectedImage",
+          "when": "view == lynx.flashPanel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "lynx.flash.refresh",
+          "when": "view == lynx.flashPanel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "lynx.openSetupDoc",
+          "when": "view == lynx.setup",
+          "group": "navigation"
+        },
+        {
+          "command": "lynx.refreshSetup",
+          "when": "view == lynx.setup",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "lynx.build",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "inline@1"
+        },
+        {
+          "command": "lynx.configure",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "inline@2"
+        },
+        {
+          "command": "lynx.clean",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "inline@3"
+        },
+        {
+          "command": "lynx.flashWrite",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "inline@4"
+        },
+        {
+          "command": "lynx.menuconfig",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "context"
+        },
+        {
+          "command": "lynx.flashErase",
+          "when": "view == lynx.projects && viewItem == project",
+          "group": "context"
+        },
+        {
+          "command": "lynx.deviceReset",
+          "when": "view == lynx.devices && viewItem == device",
+          "group": "inline"
+        },
+        {
+          "command": "lynx.deviceActivate",
+          "when": "view == lynx.devices && viewItem == device",
+          "group": "inline"
+        },
+        {
+          "command": "lynx.flash.image",
+          "when": "view == lynx.flashPanel && viewItem == flashImage",
+          "group": "inline"
+        },
+        {
+          "command": "lynx.setup.selectTool",
+          "when": "view == lynx.setup && viewItem =~ /^setup-tool-/",
+          "group": "inline"
+        },
+        {
+          "command": "lynx.setup.installTool",
+            "when": "view == lynx.setup && viewItem =~ /^setup-tool-(cmake|python|lynx-cli)-missing$/",
+          "group": "inline"
+        },
+        {
+          "command": "lynx.setup.selectTool",
+          "when": "view == lynx.setup && viewItem =~ /^setup-tool-/",
+          "group": "context@1"
+        },
+        {
+          "command": "lynx.setup.installTool",
+            "when": "view == lynx.setup && viewItem =~ /^setup-tool-(cmake|python|lynx-cli)-missing$/",
+          "group": "context@2"
+        },
+        {
+          "command": "lynx.openSetupDoc",
+          "when": "view == lynx.setup && viewItem == setup",
+          "group": "context"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "lynx.build",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.configure",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.clean",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.menuconfig",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.flashWrite",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.flashErase",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.deviceList",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.flash.openPanel",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.monitor.start"
+        },
+        {
+          "command": "lynx.monitor.selectPort"
+        },
+        {
+          "command": "lynx.monitor.connectSelected"
+        },
+        {
+          "command": "lynx.monitor.refresh"
+        },
+        {
+          "command": "lynx.buildFlashMonitor",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
+          "command": "lynx.monitor.connectPort",
+          "when": "false"
+        },
+        {
+          "command": "lynx.monitor.editSetting",
+          "when": "false"
+        },
+        {
+          "command": "lynx.openSettings"
+        },
+        {
+          "command": "lynx.openSetupDoc"
+        },
+        {
+          "command": "lynx.refreshSetup",
+          "when": "lynx:workspaceLoaded"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Lynx SDK",
+      "properties": {
+        "lynx.cmakePath": {
+          "type": "string",
+          "default": "",
+          "description": "Override the CMake executable path. Empty = use lynx.yml cmake.path, else `cmake` on PATH."
+        },
+        "lynx.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python interpreter for the Lynx CLI and Kconfig. lynx.yml env.python is authoritative when present; this setting overrides only when lynx.yml is absent (empty = probe python3/python/py on PATH). Install the CLI with: python -m pip install lynx-sdk."
+        },
+        "lynx.cygwinPath": {
+          "type": "string",
+          "default": "",
+          "description": "Override the Cygwin bin directory (for make.exe on Windows). Empty = use lynx.yml env.cygwin."
+        },
+        "lynx.toolchainPath": {
+          "type": "string",
+          "default": "",
+          "description": "Override the toolchain path from lynx.yml. Empty = use the toolchain path declared in lynx.yml."
+        },
+        "lynx.defaultBaudRate": {
+          "type": "number",
+          "default": 115200,
+          "description": "Default serial baud rate for the sniffer and monitor."
+        },
+        "lynx.monitor.port": {
+          "type": "string",
+          "default": "",
+          "description": "Last selected serial monitor port. Empty means prompt from detected ports."
+        },
+        "lynx.monitor.baudRate": {
+          "type": "number",
+          "default": 115200,
+          "minimum": 1,
+          "description": "Serial monitor baud rate."
+        },
+        "lynx.monitor.dataBits": {
+          "type": "number",
+          "enum": [5, 6, 7, 8],
+          "default": 8,
+          "description": "Serial monitor data bits."
+        },
+        "lynx.monitor.stopBits": {
+          "type": "number",
+          "enum": [1, 1.5, 2],
+          "default": 1,
+          "description": "Serial monitor stop bits."
+        },
+        "lynx.monitor.parity": {
+          "type": "string",
+          "enum": ["none", "even", "odd", "mark", "space"],
+          "default": "none",
+          "description": "Serial monitor parity."
+        },
+        "lynx.monitor.flowControl": {
+          "type": "string",
+          "enum": ["none", "hardware", "software"],
+          "enumDescriptions": ["No flow control", "RTS/CTS hardware flow control", "XON/XOFF software flow control"],
+          "default": "none",
+          "description": "Serial monitor flow control."
+        },
+        "lynx.monitor.lineEnding": {
+          "type": "string",
+          "enum": ["crlf", "lf", "cr", "none"],
+          "default": "crlf",
+          "description": "Bytes sent to the device when Enter is pressed."
+        },
+        "lynx.monitor.localEcho": {
+          "type": "boolean",
+          "default": false,
+          "description": "Echo transmitted terminal input locally."
+        },
+        "lynx.monitor.timestamp": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prefix received text lines with timestamps."
+        },
+        "lynx.monitor.dtr": {
+          "type": "boolean",
+          "default": true,
+          "description": "Assert DTR after opening the serial port."
+        },
+        "lynx.monitor.rts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Assert RTS after opening the serial port."
+        },
+        "lynx.monitor.lock": {
+          "type": "boolean",
+          "default": true,
+          "description": "Request exclusive access when opening the serial port."
+        },
+        "lynx.monitor.receiveMode": {
+          "type": "string",
+          "enum": ["text", "hex"],
+          "default": "text",
+          "description": "Display received serial data as UTF-8 text or hexadecimal bytes."
+        },
+        "lynx.buildOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically build the active project when a source file is saved (debounced)."
+        },
+        "lynx.showBuildOutputOnStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show the Lynx Build output channel when a build starts."
+        },
+        "lynx.buildDebounceMs": {
+          "type": "number",
+          "default": 800,
+          "description": "Debounce window (ms) for build-on-save."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "lynx.build",
+        "required": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project name from lynx.yml"
+          },
+          "target": {
+            "type": "string",
+            "description": "CMake build target override"
+          },
+          "generator": {
+            "type": "string",
+            "description": "CMake generator override"
+          },
+          "defines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Extra CMake defines (KEY=VALUE)"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "lynx-gcc",
+        "label": "Lynx GCC diagnostics",
+        "owner": "lynx-build",
+        "source": "gcc",
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+):\\s*(fatal error|error|warning):\\s*(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run bundle && npm run build:webview",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "bundle": "node scripts/bundle.mjs",
+    "build:webview": "node scripts/bundle-webview.mjs",
+    "watch:webview": "node scripts/bundle-webview.mjs --watch",
+    "verify:kconfig": "npm run compile && node scripts/verify-kconfig.mjs",
+    "verify:monitor": "npm run compile && node scripts/verify-monitor.mjs",
+    "pkg": "node scripts/pkg.mjs",
+    "lint": "eslint src --ext ts"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.3.0"
+  }
+}
