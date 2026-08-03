@@ -30,6 +30,8 @@
 - Added an Open Lynx Settings shortcut to the Setup overview.
 - Added a repository-local `.gitignore` for dependencies, generated output,
   VSIX packages, test downloads, logs, and local-only settings.
+- Added a comprehensive project README covering installation, workflows,
+  serial configuration, commands, settings, development, and documentation.
 
 ## 0.2.3
 

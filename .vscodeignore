@@ -7,9 +7,6 @@ node_modules/**
 lynx-sdk-vs-code-extension/**
 lynx-sniffer-vs-code-extension/**
 project-webview.png
-setup-webview-overview.png
-setup-webview-host_tool.png
-setup-webview-toolchains.png
 tsconfig.json
 .gitignore
 pnpm-lock.yaml
