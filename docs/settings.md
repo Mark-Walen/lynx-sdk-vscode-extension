@@ -1,6 +1,6 @@
 # Extension Settings
 
-All settings live under the **Lynx SDK** section of VSCode Settings, and are
+All settings live under the **** section of VSCode Settings, and are
 prefixed `lynx.*`. Path settings are **overrides** - when empty (the default),
 the extension uses the value from `lynx.yml`.
 
@@ -71,4 +71,4 @@ starting a new one.
 
 Run **Lynx: Open Setup Documentation** from the command palette (or the book
 button in the Setup view title) and pick *Settings*. The settings themselves are
-edited in the standard VSCode Settings UI under **Lynx SDK**.
+edited in the standard VSCode Settings UI under ****.

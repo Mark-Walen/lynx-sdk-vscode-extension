@@ -1,4 +1,4 @@
-# Lynx SDK Native UI v0.2.1 - Handoff
+#  Native UI v0.2.1 - Handoff
 
 ## Direction
 

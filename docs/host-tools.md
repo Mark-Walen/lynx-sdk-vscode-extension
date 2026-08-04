@@ -15,7 +15,7 @@ In the Setup view, each host-tool row has inline actions (shown on hover):
 
 After selecting a path or finishing a winget install, click ↻ (Refresh) to re-run
 the health check. BDT has no winget package - point `lynx.yml` `backends.<key>.executable`
-at it (Telink-provided, under `~/.Telink_Tools/BDT/...`).
+at it (Lynx-provided, under `~/.Telink_Tools/BDT/...`).
 
 ## 1. CMake
 

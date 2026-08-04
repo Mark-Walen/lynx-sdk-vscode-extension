@@ -34,7 +34,7 @@ let terminalManager: TerminalManager;
 const disposables = new Disposables();
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-  console.log('[lynx] Activating Lynx SDK extension');
+  console.log('[lynx] Activating  extension');
 
   // Try to auto-detect workspace
   const rootDir = findProjectRoot();
@@ -635,7 +635,7 @@ async function syncPythonSetting(): Promise<void> {
 
 function showNoWorkspace(): void {
   vscode.window.showWarningMessage(
-    'No lynx.yml found. Open a Lynx SDK workspace or select one via "Lynx: Select Workspace".'
+    'No lynx.yml found. Open a  workspace or select one via "Lynx: Select Workspace".'
   );
 }
 
@@ -663,7 +663,7 @@ async function checkPythonAvailability(): Promise<void> {
 }
 
 export function deactivate(): void {
-  console.log('[lynx] Deactivating Lynx SDK extension');
+  console.log('[lynx] Deactivating  extension');
   cancelBuild();
   terminalManager?.disposeAll();
   disposables.dispose();

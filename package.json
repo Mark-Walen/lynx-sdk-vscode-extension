@@ -1,14 +1,14 @@
 {
-  "name": "Lynx",
-  "displayName": "Lynx SDK",
-  "description": "Build, flash, sniffer, and monitor tools for Telink RISC-V BLE Mesh development",
+  "name": "lynx-wireless-ide",
+  "displayName": "Lynx IDE",
+  "description": "Build, flash, sniffer, and monitor tools for Lynx RISC-V BLE Mesh development",
   "version": "0.2.4",
-  "publisher": "telink",
+  "publisher": "HazelWireless",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/telink-semi/lynx_sdk"
+    "url": "https://github.com/Mark-Walen/lynx-sdk-vscode-extension"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -18,7 +18,7 @@
     "Programming Languages"
   ],
   "keywords": [
-    "telink",
+    "lynx",
     "riscv",
     "ble-mesh",
     "embedded",
@@ -38,7 +38,7 @@
       "activitybar": [
         {
           "id": "lynx-sidebar",
-          "title": "Lynx SDK",
+          "title": "Lynx IDE",
           "icon": "media/activity-bar.svg"
         }
       ]
@@ -492,7 +492,7 @@
       ]
     },
     "configuration": {
-      "title": "Lynx SDK",
+      "title": "",
       "properties": {
         "lynx.cmakePath": {
           "type": "string",

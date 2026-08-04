@@ -1,7 +1,7 @@
-# Lynx SDK Extension — Overview
+#  Extension — Overview
 
-The Lynx SDK VSCode extension wraps the Lynx SDK build / flash / sniffer / monitor
-workflow for Telink RISC-V BLE Mesh development. It has **no Python server** and
+The  VSCode extension wraps the  build / flash / sniffer / monitor
+workflow for Lynx RISC-V BLE Mesh development. It has **no Python server** and
 **no persistent daemon** — it spawns `cmake`, `make`, the Telink BDT tool,
 one-shot Kconfig generation, and Lynx CLI for interactive menuconfig.
 

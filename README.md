@@ -1,10 +1,10 @@
-# Lynx SDK for Visual Studio Code
+#  for Visual Studio Code
 
 <p align="center">
-  <img src="media/icon.png" width="96" alt="Lynx SDK icon">
+  <img src="./media/icon.png" width="96" alt=" icon">
 </p>
 
-Build, configure, flash, monitor, and inspect Telink embedded wireless
+Build, configure, flash, monitor, and inspect Lynx embedded wireless
 projects directly in Visual Studio Code.
 
 The extension is designed around a `lynx.yml` workspace and combines native
@@ -43,7 +43,7 @@ The active project selector is also shown in the status bar.
 ## Requirements
 
 - Visual Studio Code 1.85 or newer.
-- A Lynx SDK workspace containing `lynx.yml` or `lynx.yaml`.
+- A  workspace containing `lynx.yml` or `lynx.yaml`.
 - The CMake, toolchain, backend, and Python paths declared by the workspace.
 - The Lynx Python CLI for menuconfig:
 
@@ -74,7 +74,7 @@ code --install-extension vscode-lynx-0.2.4.vsix
 ## Getting started
 
 1. Open the directory containing `lynx.yml`.
-2. Open the **Lynx SDK** Activity Bar view.
+2. Open the **** Activity Bar view.
 3. Use **Setup → Overview** to verify host tools and toolchains.
 4. Select the active project from the Projects tree or status bar.
 5. Click **Build**, **Flash**, or the combined deployment action.

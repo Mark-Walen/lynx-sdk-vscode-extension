@@ -1,8 +1,8 @@
-# CLAUDE.md - Lynx SDK VSCode Extension
+# CLAUDE.md -  VSCode Extension
 
 ## Overview
 
-Pure TypeScript VSCode extension wrapping the Lynx SDK build/flash/sniffer/monitor workflow. Python runs one-shot Kconfig generation and the installed Lynx CLI owns interactive menuconfig. No persistent server - direct `child_process.spawn`.
+Pure TypeScript VSCode extension wrapping the  build/flash/sniffer/monitor workflow. Python runs one-shot Kconfig generation and the installed Lynx CLI owns interactive menuconfig. No persistent server - direct `child_process.spawn`.
 
 ## Architecture
 
