@@ -8,6 +8,7 @@ let buildOutputChannel: vscode.OutputChannel | null = null;
 let lynxLogChannel: vscode.OutputChannel | null = null;
 let snifferChannel: vscode.OutputChannel | null = null;
 let flashChannel: vscode.OutputChannel | null = null;
+let otaChannel: vscode.OutputChannel | null = null;
 
 export function getBuildChannel(): vscode.OutputChannel {
   if (!buildOutputChannel) {
@@ -37,6 +38,13 @@ export function getFlashChannel(): vscode.OutputChannel {
   return flashChannel;
 }
 
+export function getOtaChannel(): vscode.OutputChannel {
+  if (!otaChannel) {
+    otaChannel = vscode.window.createOutputChannel('Lynx OTA');
+  }
+  return otaChannel;
+}
+
 export function disposeOutputChannels(): void {
   buildOutputChannel?.dispose();
   buildOutputChannel = null;
@@ -46,4 +54,6 @@ export function disposeOutputChannels(): void {
   snifferChannel = null;
   flashChannel?.dispose();
   flashChannel = null;
+  otaChannel?.dispose();
+  otaChannel = null;
 }

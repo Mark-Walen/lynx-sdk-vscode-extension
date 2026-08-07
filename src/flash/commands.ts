@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import { WorkspaceConfig, FlashActionConfig } from '../workspace/types';
 import { resolveConfig } from '../workspace/resolver';
 import { createBackend, FlashBackend, OutputCallback } from './backend';
+import { McuMgrBackend } from './mcumgr';
 import { getBuildChannel } from '../outputChannels';
 
 /**
@@ -21,13 +22,22 @@ async function executeAction(
     case 'activate':
       return backend.activate(chip, deviceId, onOutput);
     case 'unlock':
+      if (backend instanceof McuMgrBackend) {
+        onOutput?.('  | MCUmgr has no flash lock; unlock skipped');
+        return 0;
+      }
       // Unlock = protect with size=0 (whole chip)
       return backend.protect(chip, 0, 0, deviceId, onOutput);
     case 'reset':
       return backend.reset(chip, deviceId, onOutput);
     case 'verify':
+      // Not supported by either backend; harmless no-op.
+      return 0;
     case 'confirm':
-      // Not supported by Telink backend; harmless no-ops.
+      // Telink: no-op. MCUmgr: confirm the uploaded image (permanent).
+      if (backend instanceof McuMgrBackend) {
+        return backend.activate(chip, deviceId, onOutput);
+      }
       return 0;
     default:
       return 0; // unknown action type → skip
@@ -66,6 +76,9 @@ function buildPostFlashActions(
 
 /**
  * Flash write command.
+ *
+ * `onLine` (optional) tees every logged line to an external consumer (the
+ * Flash tool webview console) in addition to the Lynx Build channel.
  */
 export async function flashWrite(
   workspace: WorkspaceConfig,
@@ -77,14 +90,22 @@ export async function flashWrite(
     autoActivate?: boolean;
     autoUnlock?: boolean;
     autoReset?: boolean;
+    onLine?: (line: string) => void;
   }
 ): Promise<boolean> {
   const cfg = resolveConfig(workspace, projectName);
   const backend = createBackend(cfg.backend, cfg.workspace.sourceDir);
+  const isMcuMgr = backend instanceof McuMgrBackend;
   const channel = getBuildChannel();
   channel.show(true);
 
   try {
+    // Log to the Build channel and tee to the webview consumer when present.
+    const log = (line: string): void => {
+      channel.appendLine(line);
+      options?.onLine?.(line);
+    };
+
     // Determine file and address
     const flashCfg = cfg.project.flash;
     let file = options?.file;
@@ -115,57 +136,80 @@ export async function flashWrite(
       ? parseInt(address, 16)
       : parseInt(address, 10);
 
-    channel.appendLine(`[lynx] === Flash Write: ${cfg.projectKey} ===`);
-    channel.appendLine(`[lynx]   Backend: ${cfg.backendKey}`);
-    channel.appendLine(`[lynx]   Chip: ${cfg.board.chip}`);
-    channel.appendLine(`[lynx]   File: ${file}`);
+    log(`[lynx] === Flash Write: ${cfg.projectKey} ===`);
+    log(`[lynx]   Backend: ${isMcuMgr ? 'mcumgr (SMP)' : cfg.backendKey}`);
+    log(`[lynx]   Chip: ${cfg.board.chip}`);
+    log(`[lynx]   File: ${file}`);
 
     if (!fs.existsSync(file)) {
-      channel.appendLine(`[lynx]   File not found: ${file}`);
+      log(`[lynx]   File not found: ${file}`);
       vscode.window.showErrorMessage(`Lynx: firmware file not found - ${file}. Build the project first.`);
       return false;
     }
-    channel.appendLine(`[lynx]   Address: 0x${addrNum.toString(16).toUpperCase()}`);
+    log(`[lynx]   Address: 0x${addrNum.toString(16).toUpperCase()}${isMcuMgr ? ' (N/A for SMP upload)' : ''}`);
 
     // Streaming callback - mirrors python telink._run: log each line as it arrives
-    const onOutput = (line: string) => channel.appendLine(line);
+    const onOutput = (line: string) => log(line);
 
     // Pre-flash actions (explicit list + auto-* flags, deduped)
     const preFlash = buildPreFlashActions(flashCfg, options?.autoActivate, options?.autoUnlock);
+    // SMP has no pre-upload activate/unlock; run 'activate' (image confirm)
+    // after the upload instead.
+    const mcumgrPostUploadActivate = isMcuMgr && preFlash.some((a) => a.type === 'activate');
     for (const action of preFlash) {
-      channel.appendLine(`[lynx]   Pre-flash: ${action.type}`);
+      if (isMcuMgr) {
+        log(`[lynx]   Skip pre-flash ${action.type} (not applicable to MCUmgr/SMP)`);
+        continue;
+      }
+      log(`[lynx]   Pre-flash: ${action.type}`);
       const rc = await executeAction(backend, action, cfg.board.chip, options?.deviceId, onOutput);
       if (rc !== 0) {
-        channel.appendLine(`[lynx]   Pre-flash ${action.type} failed (exit ${rc})`);
+        log(`[lynx]   Pre-flash ${action.type} failed (exit ${rc})`);
         vscode.window.showErrorMessage(`Lynx: Pre-flash ${action.type} failed`);
         return false;
       }
     }
 
     // Write
-    channel.appendLine('[lynx]   Writing...');
+    log('[lynx]   Writing...');
     const rc = await backend.write(cfg.board.chip, file, addrNum, options?.deviceId, onOutput);
     if (rc !== 0) {
-      channel.appendLine(`[lynx]   Flash write failed (exit code ${rc})`);
+      log(`[lynx]   Flash write failed (exit code ${rc})`);
       vscode.window.showErrorMessage('Lynx: Flash write failed');
       return false;
+    }
+
+    // MCUmgr: post-upload permanent activation (image confirm).
+    if (mcumgrPostUploadActivate) {
+      log('[lynx]   Post-upload: image confirm (activate)');
+      const arc = await backend.activate(cfg.board.chip, options?.deviceId, onOutput);
+      if (arc !== 0) {
+        log(`[lynx]   Post-upload activate failed (exit ${arc})`);
+        vscode.window.showErrorMessage('Lynx: Post-upload activate failed');
+        return false;
+      }
     }
 
     // Post-flash actions (explicit list + auto-reset flag, deduped)
     const postFlash = buildPostFlashActions(flashCfg, options?.autoReset);
     for (const action of postFlash) {
-      channel.appendLine(`[lynx]   Post-flash: ${action.type}`);
-      const rc = await executeAction(backend, action, cfg.board.chip, options?.deviceId, onOutput);
-      if (rc !== 0) {
-        channel.appendLine(`[lynx]   Post-flash ${action.type} failed (exit ${rc})`);
+      if (isMcuMgr && (action.type === 'verify' || action.type === 'unlock')) {
+        log(`[lynx]   Skip post-flash ${action.type} (not applicable to MCUmgr/SMP)`);
+        continue;
+      }
+      log(`[lynx]   Post-flash: ${action.type}`);
+      const prc = await executeAction(backend, action, cfg.board.chip, options?.deviceId, onOutput);
+      if (prc !== 0) {
+        log(`[lynx]   Post-flash ${action.type} failed (exit ${prc})`);
       }
     }
 
-    channel.appendLine('[lynx] Flash write succeeded');
+    log('[lynx] Flash write succeeded');
     vscode.window.showInformationMessage(`Lynx: Flash write succeeded — ${cfg.projectKey}`);
     return true;
   } catch (err) {
     channel.appendLine(`[lynx] Flash error: ${err}`);
+    options?.onLine?.(`[lynx] Flash error: ${err}`);
     vscode.window.showErrorMessage(`Lynx: Flash error — ${err}`);
     return false;
   }

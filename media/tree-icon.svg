@@ -1,0 +1,31 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+>
+  <!--
+     Lynx Flash/OTA tool icon: two wireless arcs radiating up from the bolt tip
+     + a filled lightning bolt. Colored with the Lynx accent cyan so it stays
+     visible on the dark sidebar (currentColor would fall back to black).
+  -->
+  <path
+    d="M9.2 8.5a4.2 4.2 0 0 1 5.6 0"
+    stroke="#19cfea"
+    stroke-width="1.55"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M6.5 5.7a8 8 0 0 1 11 0"
+    stroke="#19cfea"
+    stroke-width="1.55"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M13.8 10.5 9 17.5h4.1L11 23l7-9h-4.2l2-3.5z"
+    fill="#19cfea"
+  />
+</svg>

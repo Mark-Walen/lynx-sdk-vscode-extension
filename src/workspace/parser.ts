@@ -286,11 +286,15 @@ export function loadLynxYml(manifestPath: string): WorkspaceConfig {
     sharedDefines: (cmakeRaw.shared_defines as Record<string, string | number | boolean>) || {},
   };
 
-  // Env config
+  // Env config. python must mirror the YAML truth: leave it '' when not
+  // declared so getPythonExe() falls back to the lynx.pythonPath setting (or
+  // 'python3'), and syncPythonSetting() never sees an injected default that
+  // collides with the setting. (Was `|| 'python3'` - that produced spurious
+  // "Python path conflict" warnings for workspaces that omit env.python.)
   const envRaw = (raw.env as Record<string, string>) || {};
   const env: EnvConfig = {
     cygwin: envRaw.cygwin || '',
-    python: envRaw.python || 'python3',
+    python: envRaw.python || '',
   };
 
   // Backends

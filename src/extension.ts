@@ -16,6 +16,7 @@ import { SnifferPanel } from './sniffer/panelProvider';
 import { SnifferLauncherProvider } from './views/snifferLauncher';
 import { ProjectDetailsPanel } from './views/projectDetailsPanel';
 import { SetupOverviewPanel, SetupPanelTab } from './views/setupOverviewPanel';
+import { FlashToolPanel } from './views/flashToolPanel';
 import { FlashImageTreeItem, FlashTreeDataProvider } from './providers/flash';
 import { MonitorTreeDataProvider, MonitorTreeItem } from './providers/monitor';
 import { startMonitor } from './monitor/commands';
@@ -157,6 +158,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         setupProvider.refresh();
         SetupOverviewPanel.update(workspace, setupProvider.getToolStatuses());
       }
+      if (e.affectsConfiguration('lynx.flash.backend')) {
+        FlashToolPanel.notifyBackend();
+      }
+      if (e.affectsConfiguration('lynx.mcumgr')) {
+        FlashToolPanel.notifyMcumgr();
+      }
     })
   );
 
@@ -286,6 +293,13 @@ function registerCommands(context: vscode.ExtensionContext): void {
   });
 
   cmd('lynx.flash.refresh', () => flashProvider.refresh());
+
+  cmd('lynx.flash.openTool', () => {
+    if (!workspace) { return showNoWorkspace(); }
+    // Sidebar Flash-tree button opens the tool on the OTA tab (the Flash tab
+    // is still one click away).
+    FlashToolPanel.show(workspace, 'ota');
+  });
 
   // Device
   cmd('lynx.deviceList', async () => {

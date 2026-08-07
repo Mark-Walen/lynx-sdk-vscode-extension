@@ -211,6 +211,12 @@
         "icon": "$(refresh)"
       },
       {
+        "command": "lynx.flash.openTool",
+        "title": "Open Flash / OTA Tool",
+        "category": "Lynx",
+        "icon": "media/tree-icon.svg"
+      },
+      {
         "command": "lynx.monitor.start",
         "title": "Start Monitor",
         "category": "Lynx",
@@ -340,6 +346,11 @@
           "group": "navigation@2"
         },
         {
+          "command": "lynx.flash.openTool",
+          "when": "view == lynx.flashPanel",
+          "group": "navigation@3"
+        },
+        {
           "command": "lynx.openSetupDoc",
           "when": "view == lynx.setup",
           "group": "navigation"
@@ -448,6 +459,10 @@
           "when": "lynx:workspaceLoaded"
         },
         {
+          "command": "lynx.flash.openTool",
+          "when": "lynx:workspaceLoaded"
+        },
+        {
           "command": "lynx.deviceList",
           "when": "lynx:workspaceLoaded"
         },
@@ -513,6 +528,66 @@
           "type": "string",
           "default": "",
           "description": "Override the toolchain path from lynx.yml. Empty = use the toolchain path declared in lynx.yml."
+        },
+        "lynx.flash.backend": {
+          "type": "string",
+          "enum": [
+            "bdt",
+            "mcumgr"
+          ],
+          "enumDescriptions": [
+            "Telink Cmd_download_tool - raw address-based flash (default)",
+            "MCUboot SMP - image upload/test/confirm/erase via the mcumgr CLI"
+          ],
+          "default": "bdt",
+          "description": "Flash backend used by the Flash view and the Flash / OTA Tool."
+        },
+        "lynx.mcumgr.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the mcumgr executable. Empty = 'mcumgr' on PATH."
+        },
+        "lynx.mcumgr.connType": {
+          "type": "string",
+          "enum": [
+            "serial",
+            "ble"
+          ],
+          "default": "serial",
+          "description": "MCUmgr connection type."
+        },
+        "lynx.mcumgr.port": {
+          "type": "string",
+          "default": "",
+          "description": "MCUmgr serial port (e.g. COM7)."
+        },
+        "lynx.mcumgr.baudRate": {
+          "type": "number",
+          "default": 115200,
+          "minimum": 1,
+          "description": "MCUmgr serial baud rate."
+        },
+        "lynx.mcumgr.peerName": {
+          "type": "string",
+          "default": "",
+          "description": "MCUmgr BLE peer name (used for the peer_name= connstring)."
+        },
+        "lynx.mcumgr.timeout": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "description": "MCUmgr command timeout in seconds (0 = no explicit timeout)."
+        },
+        "lynx.mcumgr.mtu": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "MCUmgr BLE MTU override (0 = auto)."
+        },
+        "lynx.mcumgr.imgtoolPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the MCUboot imgtool executable. Empty = 'imgtool' on PATH."
         },
         "lynx.defaultBaudRate": {
           "type": "number",
@@ -664,6 +739,7 @@
     "watch:webview": "node scripts/bundle-webview.mjs --watch",
     "verify:kconfig": "npm run compile && node scripts/verify-kconfig.mjs",
     "verify:monitor": "npm run compile && node scripts/verify-monitor.mjs",
+    "verify:python-path": "npm run compile && node scripts/verify-python-path.mjs",
     "pkg": "node scripts/pkg.mjs",
     "lint": "eslint src --ext ts"
   },

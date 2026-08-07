@@ -1,7 +1,9 @@
 import * as path from 'path';
+import * as vscode from 'vscode';
 import { BackendEntry } from '../workspace/types';
 import { expandPath } from '../workspace/parser';
 import { runCapture, streamSpawn } from '../build/executor';
+import { McuMgrBackend, buildMcuMgrConfig, isMcuMgrEntry } from './mcumgr';
 
 /** Callback for streaming backend output line by line. */
 export type OutputCallback = (line: string) => void;
@@ -157,10 +159,23 @@ export class TelinkBackend implements FlashBackend {
   }
 }
 
+/** Backend selector. Defaults to the `lynx.flash.backend` setting. */
+export type FlashBackendKind = 'bdt' | 'mcumgr';
+
 /**
  * Create the appropriate backend for a config entry.
  * @param baseDir workspace source dir, used to expand ~ / relative executable paths.
+ * @param kind   explicit backend selection; defaults to the `lynx.flash.backend`
+ *               setting so the sidebar tree and the Flash tool stay in sync.
  */
-export function createBackend(entry: BackendEntry, baseDir: string): FlashBackend {
+export function createBackend(entry: BackendEntry, baseDir: string, kind?: FlashBackendKind): FlashBackend {
+  const setting = vscode.workspace.getConfiguration('lynx').get<FlashBackendKind>('flash.backend', 'bdt');
+  // A project that declares an mcumgr backend in lynx.yml always flashes via
+  // mcumgr, independent of the setting. Projects on a BDT backend use the
+  // setting (default bdt), so the setting is a global override for those.
+  const effectiveKind = kind ?? (isMcuMgrEntry(entry) ? 'mcumgr' : setting);
+  if (effectiveKind === 'mcumgr') {
+    return new McuMgrBackend(buildMcuMgrConfig(entry, baseDir));
+  }
   return new TelinkBackend(entry, baseDir);
 }
