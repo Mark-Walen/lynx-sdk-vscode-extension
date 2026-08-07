@@ -7,7 +7,7 @@
 /** Connection tabs are UART and BLE only. */
 export type OtaConnectionMode = 'uart' | 'ble';
 
-export type OtaFirmwareType = 'ble' | 'control' | 'driver';
+export type OtaFirmwareType = 'module' | 'mcu-control' | 'mcu-driver';
 
 export type BleBrandCategory =
   | 'Apple'

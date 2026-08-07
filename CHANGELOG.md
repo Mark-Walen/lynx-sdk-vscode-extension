@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.3.1
+
+### Lynx OTA Manager
+
+- Renamed the OTA firmware **type** values to match the firmware contract:
+  `module` (0x00), `mcu-control` (0x01), `mcu-driver` (0x02) — formerly
+  `ble` / `control` / `driver`. Wire values are unchanged, so this is
+  compatible with existing firmware.
+- The OTA type select now offers `module`, `mcu-control`, and `mcu-driver`.
+
+## 0.3.0
+
+### Flash / OTA Tool
+
+- Added a **Flash / OTA Tool** editor panel (`lynx.flash.openTool`) with two
+  tabs — **Device Flash** and **Lynx OTA Manager**. Launched from the new
+  **Open Flash / OTA Tool** button in the Flash sidebar tree, it opens directly
+  on the OTA tab.
+- **Device Flash** drives the `mcumgr` CLI for MCUboot/SMP images over serial
+  or BLE: image list, upload, erase, test, and confirm. The flash backend is
+  selectable via `lynx.flash.backend` (`bdt` | `mcumgr`); `lynx.mcumgr.*`
+  settings cover the executable path, connection type, serial port/baud, BLE
+  peer, timeout, MTU, and the `imgtool` key path.
+- `mcumgr` and `imgtool` are now optional host tools: auto-detected (setting →
+  PATH) with no warning when missing. A clear error is reported only when an
+  operation is actually invoked, and the same applies to a missing serial port
+  or BLE peer.
+- **Lynx OTA Manager** drives the tested Python CLI
+  (`<python> -m lynx_sdk.cli ota upgrade`) over **UART** and **BLE** connection
+  tabs, with a generated-command preview and live progress streamed to the Lynx
+  OTA output channel.
+- The BLE connection tab adds a **scan device table** (Name | MAC | RSSI) with
+  address/name search, adv-data and advertising-type filters, an RSSI threshold
+  slider, and brand-exclusion pills (Apple / Microsoft / Samsung / Google /
+  Bluetooth Mesh / Beacons / …). Expanding a row shows full advertising details
+  (device type, advertising type, flags, TX power, appearance, service UUIDs,
+  manufacturer data, raw hex).
+- Clicking **Target** on a scan row selects that device as the OTA target
+  (fills address + name); the selected device is pinned to the top and exempt
+  from all filters.
+
 ## 0.2.4
 
 ### Interactive serial monitor

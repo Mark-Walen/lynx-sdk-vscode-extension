@@ -62,13 +62,13 @@ python -m pip install -e ..\scripts
 Install the packaged VSIX from the Command Palette:
 
 1. Run **Extensions: Install from VSIX...**.
-2. Select `vscode-lynx-0.2.4.vsix`.
+2. Select `vscode-lynx-0.3.1.vsix`.
 3. Reload Visual Studio Code when prompted.
 
 For command-line installation:
 
 ```powershell
-code --install-extension vscode-lynx-0.2.4.vsix
+code --install-extension vscode-lynx-0.3.1.vsix
 ```
 
 ## Getting started

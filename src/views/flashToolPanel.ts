@@ -677,7 +677,7 @@ export class FlashToolPanel {
     <div class="row">
       <span class="field fill"><label>Firmware .bin</label><input id="otaFwPath" placeholder="path to signed firmware .bin"></span>
       <button class="btn" id="pickFwBtn">… Browse</button>
-      <span class="field"><label>Type</label><select id="otaType"><option value="ble">ble</option><option value="control">control</option><option value="driver">driver</option></select></span>
+      <span class="field"><label>Type</label><select id="otaType"><option value="module">module</option><option value="mcu-control">mcu-control</option><option value="mcu-driver">mcu-driver</option></select></span>
       <span class="field"><label>Node ids</label><input id="otaNodeIds" placeholder="0x0001,0x0002"></span>
       <span class="field"><label>Version</label><input id="otaVersion" placeholder="optional"></span>
       <span class="field"><label>Timeout (s)</label><input id="otaTimeout" type="number" min="1" value="15"></span>

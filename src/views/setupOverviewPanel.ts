@@ -130,7 +130,7 @@ export class SetupOverviewPanel {
 
 <main id="overview" class="page ${this.activeTab === 'overview' ? 'active' : ''}">
   <section class="hero">
-    <div class="eyeline"><span class="version">LYNX SDK EXTENSION V0.2.4</span><span class="verified">${readiness === 100 ? '◉ Environment Verified' : '◉ Setup Needs Attention'}</span></div>
+    <div class="eyeline"><span class="version">LYNX SDK EXTENSION V0.3.1</span><span class="verified">${readiness === 100 ? '◉ Environment Verified' : '◉ Setup Needs Attention'}</span></div>
     <h1>Lynx Embedded Wireless Development Environment</h1>
     <p>Build, flash, monitor, and inspect Lynx RISC-V BLE Mesh projects directly inside Visual Studio Code with real  tools.</p>
     <div class="hero-actions"><button class="primary" data-command="sniffer">ϟ&nbsp; Launch RF Packet Sniffer</button><button class="secondary" data-command="flash">▰&nbsp; Open Device Flasher</button><button class="secondary" data-command="settings">⚙&nbsp; Open Lynx Settings</button><button class="secondary" data-command="refresh">⌕&nbsp; Check Host Dependencies</button></div>

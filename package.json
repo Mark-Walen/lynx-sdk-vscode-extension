@@ -2,7 +2,7 @@
   "name": "lynx-wireless-ide",
   "displayName": "Lynx IDE",
   "description": "Build, flash, sniffer, and monitor tools for Lynx RISC-V BLE Mesh development",
-  "version": "0.2.4",
+  "version": "0.3.1",
   "publisher": "HazelWireless",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
